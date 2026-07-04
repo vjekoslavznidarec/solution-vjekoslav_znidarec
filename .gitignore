@@ -1,0 +1,36 @@
+# virtualno okruženje
+.venv/
+venv/
+env/
+
+# python cache fileovi
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# lokalne postavke
+.env
+.env.local
+
+# lokalna baza
+*.db
+*.sqlite
+*.sqlite3
+
+# pycharm postavke
+.idea/
+
+# test cache i coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# build fileovi
+build/
+dist/
+*.egg-info/
+
+# sistemski fileovi
+.DS_Store
+Thumbs.db

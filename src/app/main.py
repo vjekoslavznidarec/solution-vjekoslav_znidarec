@@ -1,0 +1,16 @@
+from fastapi import FastAPI
+
+from app.api.routes.tickets import router as tickets_router
+
+app = FastAPI(
+    title="TicketHub",
+    description="Middleware REST service for support tickets",
+    version="0.1.0",
+)
+
+app.include_router(tickets_router)
+
+
+@app.get("/")
+async def root():
+    return {"message": "TicketHub API is running"}
