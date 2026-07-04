@@ -1,4 +1,4 @@
-    """create tickets table
+"""create tickets table
 
 Revision ID: 9b1674519999
 Revises: 
