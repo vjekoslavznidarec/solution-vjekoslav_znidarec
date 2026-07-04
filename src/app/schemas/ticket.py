@@ -28,7 +28,7 @@ class TicketDetail(BaseModel):
     status: TicketStatus
     priority: TicketPriority
     assignee: str | None
-    source_json: dict[str, Any]
+    source_json: dict[str, Any] | None
 
     model_config = {
         "from_attributes": True
