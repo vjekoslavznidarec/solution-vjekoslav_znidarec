@@ -1,7 +1,11 @@
+import logging
+
 from sqlalchemy import Select, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.ticket import Ticket
+
+logger = logging.getLogger(__name__)
 
 
 def _short_description(ticket: Ticket) -> str:
@@ -107,6 +111,7 @@ async def create_ticket(
     await db.commit()
     await db.refresh(ticket)
 
+    logger.info("Created ticket id=%s", ticket.id)
     return ticket
 
 
@@ -120,5 +125,11 @@ async def update_ticket(
 
     await db.commit()
     await db.refresh(ticket)
+
+    logger.info(
+        "Updated ticket id=%s fields=%s",
+        ticket.id,
+        sorted(update_data.keys()),
+    )
 
     return ticket
