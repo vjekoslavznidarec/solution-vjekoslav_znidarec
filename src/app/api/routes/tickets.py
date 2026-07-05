@@ -3,11 +3,11 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.session import get_db
 from app.schemas.ticket import (
+    TicketCreate,
     TicketDetail,
     TicketPage,
     TicketPriority,
     TicketStatus,
-    TicketCreate,
     TicketUpdate,
 )
 from app.services.ticket_service import (
@@ -15,7 +15,7 @@ from app.services.ticket_service import (
     get_ticket_by_id,
     list_tickets,
     search_tickets,
-    update_ticket
+    update_ticket,
 )
 
 router = APIRouter(
@@ -134,5 +134,3 @@ async def create_new_ticket(
     )
 
     return ticket
-
-

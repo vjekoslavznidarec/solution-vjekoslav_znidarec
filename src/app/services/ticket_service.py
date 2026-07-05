@@ -39,9 +39,7 @@ async def list_tickets(
     total_result = await db.execute(count_query)
     total = total_result.scalar_one()
 
-    result = await db.execute(
-        query.offset(offset).limit(limit)
-    )
+    result = await db.execute(query.offset(offset).limit(limit))
     tickets = result.scalars().all()
 
     items = [
@@ -73,23 +71,16 @@ async def search_tickets(
 ) -> tuple[list[dict], int]:
     search_pattern = f"%{q}%"
 
-    query = (
-        select(Ticket)
-        .where(Ticket.title.ilike(search_pattern))
-        .order_by(Ticket.id)
-    )
+    query = select(Ticket).where(Ticket.title.ilike(search_pattern)).order_by(Ticket.id)
 
-    count_query = (
-        select(func.count(Ticket.id))
-        .where(Ticket.title.ilike(search_pattern))
+    count_query = select(func.count(Ticket.id)).where(
+        Ticket.title.ilike(search_pattern)
     )
 
     total_result = await db.execute(count_query)
     total = total_result.scalar_one()
 
-    result = await db.execute(
-        query.offset(offset).limit(limit)
-    )
+    result = await db.execute(query.offset(offset).limit(limit))
     tickets = result.scalars().all()
 
     items = [

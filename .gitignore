@@ -18,10 +18,13 @@ __pycache__/
 *.sqlite
 *.sqlite3
 
+# tests baza
+test_*.db
+
 # pycharm postavke
 .idea/
 
-# test cache i coverage
+# tests cache i coverage
 .pytest_cache/
 .coverage
 htmlcov/

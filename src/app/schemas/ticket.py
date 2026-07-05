@@ -30,9 +30,8 @@ class TicketDetail(BaseModel):
     assignee: str | None
     source_json: dict[str, Any] | None
 
-    model_config = {
-        "from_attributes": True
-    }
+    model_config = {"from_attributes": True}
+
 
 class TicketCreate(BaseModel):
     title: str = Field(min_length=1, max_length=255)

@@ -13,11 +13,7 @@ async def sync_tickets_from_dummyjson(db: AsyncSession) -> dict[str, int]:
         fetch_users(),
     )
 
-    users_by_id = {
-        user["id"]: user["username"]
-        for user in users
-    }
-
+    users_by_id = {user["id"]: user["username"] for user in users}
 
     inserted = 0
     skipped = 0
