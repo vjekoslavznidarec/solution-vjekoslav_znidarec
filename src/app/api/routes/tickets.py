@@ -2,6 +2,8 @@ from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.db.session import get_db
+from app.dependencies.auth import get_current_user
+from app.schemas.auth import AuthenticatedUser
 from app.schemas.ticket import (
     TicketCreate,
     TicketDetail,
@@ -90,6 +92,7 @@ async def read_ticket(
 async def update_existing_ticket(
     ticket_id: int,
     ticket_in: TicketUpdate,
+    _current_user: AuthenticatedUser = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
     ticket = await get_ticket_by_id(
@@ -123,6 +126,7 @@ async def update_existing_ticket(
 @router.post("", response_model=TicketDetail, status_code=201)
 async def create_new_ticket(
     ticket_in: TicketCreate,
+    _current_user: AuthenticatedUser = Depends(get_current_user),
     db: AsyncSession = Depends(get_db),
 ):
     data = ticket_in.model_dump()
