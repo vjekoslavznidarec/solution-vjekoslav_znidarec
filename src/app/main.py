@@ -27,6 +27,7 @@ app.add_middleware(
     window_seconds=60,
 )
 
+
 @app.middleware("http")
 async def log_requests(request: Request, call_next):
     start_time = time.perf_counter()

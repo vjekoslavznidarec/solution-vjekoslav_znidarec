@@ -5,6 +5,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.clients.dummyjson_client import fetch_todos, fetch_users
 from app.models.ticket import Ticket
+from app.services.stats_service import invalidate_ticket_stats_cache
 from app.services.transformer import transform_todo_to_ticket
 
 logger = logging.getLogger(__name__)
@@ -44,6 +45,7 @@ async def sync_tickets_from_dummyjson(db: AsyncSession) -> dict[str, int]:
 
     await db.commit()
 
+    invalidate_ticket_stats_cache()
     logger.info(
         "Sync finished: total=%s inserted=%s updated=%s skipped=%s",
         len(todos),

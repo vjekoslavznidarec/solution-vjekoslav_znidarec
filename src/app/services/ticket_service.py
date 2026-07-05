@@ -4,6 +4,7 @@ from sqlalchemy import Select, func, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.models.ticket import Ticket
+from app.services.stats_service import invalidate_ticket_stats_cache
 
 logger = logging.getLogger(__name__)
 
@@ -111,7 +112,9 @@ async def create_ticket(
     await db.commit()
     await db.refresh(ticket)
 
+    invalidate_ticket_stats_cache()
     logger.info("Created ticket id=%s", ticket.id)
+
     return ticket
 
 
@@ -126,6 +129,7 @@ async def update_ticket(
     await db.commit()
     await db.refresh(ticket)
 
+    invalidate_ticket_stats_cache()
     logger.info(
         "Updated ticket id=%s fields=%s",
         ticket.id,

@@ -4,6 +4,7 @@ import pytest_asyncio
 from httpx import ASGITransport, AsyncClient
 from sqlalchemy.ext.asyncio import AsyncSession, async_sessionmaker, create_async_engine
 
+from app.cache.ttl_cache import ttl_cache
 from app.db.base import Base
 from app.db.session import get_db
 from app.main import app
@@ -24,12 +25,14 @@ TestSessionLocal = async_sessionmaker(
 
 @pytest_asyncio.fixture(autouse=True)
 async def prepare_database() -> AsyncGenerator[None, None]:
+    ttl_cache.clear()
     async with test_engine.begin() as conn:
         await conn.run_sync(Base.metadata.drop_all)
         await conn.run_sync(Base.metadata.create_all)
 
     yield
 
+    ttl_cache.clear()
     async with test_engine.begin() as conn:
         await conn.run_sync(Base.metadata.drop_all)
 
