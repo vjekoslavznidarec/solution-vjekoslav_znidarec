@@ -1,5 +1,6 @@
 import logging
 import time
+from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
 
@@ -8,17 +9,35 @@ from app.api.routes.stats import router as stats_router
 from app.api.routes.sync import router as sync_router
 from app.api.routes.tickets import router as tickets_router
 from app.core.logging_config import setup_logging
+from app.core.settings import settings
 from app.middleware.rate_limit import InMemoryRateLimiter
+from app.services.background_sync import BackgroundSyncJob
 
 setup_logging()
 
 logger = logging.getLogger(__name__)
+
+background_sync_job = BackgroundSyncJob(
+    interval_seconds=settings.background_sync_interval_seconds,
+)
+
+
+@asynccontextmanager
+async def lifespan(app: FastAPI):
+    if settings.background_sync_enabled:
+        background_sync_job.start()
+
+    yield
+
+    if settings.background_sync_enabled:
+        await background_sync_job.stop()
 
 
 app = FastAPI(
     title="TicketHub",
     description="REST service for support tickets",
     version="0.1.0",
+    lifespan=lifespan,
 )
 
 app.add_middleware(
