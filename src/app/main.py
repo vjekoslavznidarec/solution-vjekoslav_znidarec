@@ -8,6 +8,7 @@ from app.api.routes.stats import router as stats_router
 from app.api.routes.sync import router as sync_router
 from app.api.routes.tickets import router as tickets_router
 from app.core.logging_config import setup_logging
+from app.middleware.rate_limit import InMemoryRateLimiter
 
 setup_logging()
 
@@ -20,6 +21,11 @@ app = FastAPI(
     version="0.1.0",
 )
 
+app.add_middleware(
+    InMemoryRateLimiter,
+    max_requests=60,
+    window_seconds=60,
+)
 
 @app.middleware("http")
 async def log_requests(request: Request, call_next):
