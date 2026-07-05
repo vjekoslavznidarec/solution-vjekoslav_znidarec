@@ -104,3 +104,30 @@ async def search_tickets(
     ]
 
     return items, total
+
+
+async def create_ticket(
+    db: AsyncSession,
+    ticket_data: dict,
+) -> Ticket:
+    ticket = Ticket(**ticket_data)
+
+    db.add(ticket)
+    await db.commit()
+    await db.refresh(ticket)
+
+    return ticket
+
+
+async def update_ticket(
+    db: AsyncSession,
+    ticket: Ticket,
+    update_data: dict,
+) -> Ticket:
+    for field, value in update_data.items():
+        setattr(ticket, field, value)
+
+    await db.commit()
+    await db.refresh(ticket)
+
+    return ticket

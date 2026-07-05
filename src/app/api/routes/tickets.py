@@ -7,11 +7,15 @@ from app.schemas.ticket import (
     TicketPage,
     TicketPriority,
     TicketStatus,
+    TicketCreate,
+    TicketUpdate,
 )
 from app.services.ticket_service import (
+    create_ticket,
     get_ticket_by_id,
     list_tickets,
     search_tickets,
+    update_ticket
 )
 
 router = APIRouter(
@@ -80,3 +84,55 @@ async def read_ticket(
         )
 
     return ticket
+
+
+@router.patch("/{ticket_id}", response_model=TicketDetail)
+async def update_existing_ticket(
+    ticket_id: int,
+    ticket_in: TicketUpdate,
+    db: AsyncSession = Depends(get_db),
+):
+    ticket = await get_ticket_by_id(
+        db=db,
+        ticket_id=ticket_id,
+    )
+
+    if ticket is None:
+        raise HTTPException(
+            status_code=404,
+            detail="Ticket not found",
+        )
+
+    update_data = ticket_in.model_dump(exclude_unset=True)
+
+    if not update_data:
+        raise HTTPException(
+            status_code=400,
+            detail="No fields provided for update",
+        )
+
+    updated_ticket = await update_ticket(
+        db=db,
+        ticket=ticket,
+        update_data=update_data,
+    )
+
+    return updated_ticket
+
+
+@router.post("", response_model=TicketDetail, status_code=201)
+async def create_new_ticket(
+    ticket_in: TicketCreate,
+    db: AsyncSession = Depends(get_db),
+):
+    data = ticket_in.model_dump()
+    data["source_json"] = None
+
+    ticket = await create_ticket(
+        db=db,
+        ticket_data=data,
+    )
+
+    return ticket
+
+
